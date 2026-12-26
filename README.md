@@ -1,20 +1,19 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="AURA. A trading agent that has to prove every trade before it is allowed to place one. 26 checks before every order. A balance made of dots with a coin on one side and a heavier shield on the other.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="AURA. A trading agent that has to prove every trade before it is allowed to place one. 26 checks before every order. A balance made of dots with a coin on one side and a heavier shield on the other.">
 </picture>
 
 # AURA
 
 An autonomous spot trading agent for OKX, built for the Agentic Trading Hackathon 2026 (OKX TR). It looks for one good entry among liquid USDT pairs, lets a language model argue against it, and leaves the last word to fixed rules. When something is unclear, it does nothing and says why.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/pipeline-mobile.svg">
-  <img src="art/pipeline.svg" width="860" alt="AURA dashboard: BTC-USDT is selected over ETH-USDT, seven of nine steps ran and the risk step rejected the trade because the spread was too wide">
-</picture>
+<img src="docs/pipeline.jpg" width="860" alt="AURA dashboard: BTC-USDT is selected over ETH-USDT, seven of nine steps ran and the risk step rejected the trade because the spread was too wide">
 
-<img src="art/risk.svg" width="424" alt="Market Critic with a counter-argument beside the pre-trade risk certificate that ends in entry rejected"> <img src="art/evidence.svg" width="424" alt="Trace of exchange tool calls and the decision record, ending with execution not called">
+<img src="docs/risk.jpg" width="424" alt="Market Critic with a counter-argument beside the pre-trade risk certificate that ends in entry rejected"> <img src="docs/evidence.jpg" width="424" alt="Trace of exchange tool calls and the decision record, ending with execution not called">
 
-*The real dashboard with the sample data of the test suite. No real account, trade or result is shown.*
+*One idea followed from the market to the decision; here risk said no. Bottom row: the critic's objection and the record of every reason. This is the real dashboard with the sample data of the test suite; no real account, trade or result is shown.*
 
 > **Careful:** this software can place real orders. It starts in demo mode and is not financial advice. No profit has been shown or is claimed.
 
@@ -81,8 +80,10 @@ Editing `.env` does not change an agent that is already running. An order with a
 ## How it works
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/flow-mobile.svg">
-  <img src="art/flow.svg" width="860" alt="Market data is read, up to 12 pairs are scored, a language model criticises the best one, 26 risk checks decide, only then an order is sent, and open positions are protected every seven seconds">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/flow-dark.svg">
+    <img src="art/flow-light.svg" width="860" alt="Market data is read, up to 12 pairs are scored, a language model criticises the best one, 26 risk checks decide, only then an order is sent, and open positions are protected every seven seconds. Every decision is recorded; the dashboard and the status server only read.">
 </picture>
 
 The reading and the writing connection to the exchange are two separate processes. The reading one is locked to read-only by the server; the writing one is given to the order engine and to nothing else.
