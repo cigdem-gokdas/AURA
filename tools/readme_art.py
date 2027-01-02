@@ -1,6 +1,8 @@
 # ruff: noqa
 """Draws the README pictures: READMATH=<readmath>/skills/readmath/scripts python3 tools/readme_art.py"""
-from readme_style import *
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".readmath"))      # the drawing style stays on the author's computer, see github.com/cigdem-gokdas/readmath
+from readme_style_old import *
 from readmath.maths import Scene, box, ellipse, polygon, segment
 
 
